@@ -105,9 +105,22 @@ VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史，GitHub comp
 
 ## 7. 验证状态
 
-本次整合使用 GitHub 文件和 Git 对象接口完成，没有在本次操作中运行 Python、Go、Node、Docker 或 Hardhat 测试。README 和历史报告中的测试数字仅作为原分支已有记录，不代表统一工作分支已通过测试。
+### 统一基线验收结果（2026-12-02）
 
-下一步必须按 docs/EXPERIMENT_PLAN.md 执行基线测试，并保存统一工作分支的实际日志和结果。
+GitHub Actions：
+- 验收提交：62a563d6d087d771ed7962f920eee2c39f190ff9
+- 运行记录：https://github.com/1376524890/DDTM_demo/actions/runs/46892494484
+- VALOR Python：361 passed，16 warnings，241.80 秒；MNIST 四个官方压缩文件下载并通过 SHA-256 与文件长度校验。
+- Go/gnark：V1 电路测试通过，Groth16 setup 和 Solidity 验证器生成通过。
+- Hardhat：真实 Groth16 证明集成测试通过。
+- Gateway：配置与真实密码学测试通过。
+- Docker Compose：配置检查通过。
+- 端到端正常交易：完成加密数据交付、解密验证和 CONFIRMED 结算。
+- 端到端争议交易：提交证据后进入 DISPUTED，并执行退款至 REFUNDED。
+
+16 条警告来自 scikit-learn LogisticRegression 的收敛提示；测试结果全部通过。该验收只证明当前本地研究原型的测试路径可运行，不代表多机构联盟链、分布式审计委员会、通用数据质量证明或 VALOR-EVM 完整业务适配已经实现。
+
+E0 基线验收已经通过。下一步按 docs/EXPERIMENT_PLAN.md 进入 E1，建立并测试 DataTransactionAgreement，不得把 E0 通过扩大解释为分布式监管和完整数据交易机制已经实现。
 
 
 ### Gateway 测试选择

@@ -13,7 +13,7 @@
 执行命令：
 
 ~~~bash
-python -m pip install -e ".[dev,quality]"
+python -m pip install -e ".[dev,quality,torch]"
 python scripts/download_mnist.py
 python -m pytest -q
 

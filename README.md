@@ -61,7 +61,7 @@
 ### Python 机制与实验
 
 ~~~bash
-python -m pip install -e ".[dev,quality]"
+python -m pip install -e ".[dev,quality,torch]"
 python scripts/download_mnist.py
 python -m pytest -q
 python -m valor transaction run --config configs/experiments/full_transaction.json

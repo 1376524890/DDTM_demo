@@ -27,7 +27,7 @@ jobs:
           cache: pip
 
       - name: Install VALOR and test dependencies
-        run: python -m pip install -e ".[dev,quality]"
+        run: python -m pip install -e ".[dev,quality,torch]"
 
       - name: Download and verify MNIST
         run: python scripts/download_mnist.py

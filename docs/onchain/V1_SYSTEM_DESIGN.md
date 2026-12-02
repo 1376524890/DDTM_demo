@@ -79,6 +79,6 @@ For a production consortium deployment these controls should be replaced or supp
 ## Reproducibility
 
 - `make setup-zkp` compiles circuits, runs Groth16 setup and exports Solidity verifiers.
-- `make test-v1` executes circuit tests, mock-verifier state-machine tests, real-proof Hardhat tests and gateway tests.
+- `make test-v1` executes Go circuit tests, real-proof Hardhat integration tests, and gateway configuration/cryptographic tests. The local smoke scripts exercise the real gateway, prover, storage and Hardhat services.
 - `docker compose up --build -d` starts the complete stack.
 - `make smoke` performs listing, escrow, all three proofs, MinIO retrieval, RSA/AES decryption and final confirmation.

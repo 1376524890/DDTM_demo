@@ -9,7 +9,7 @@
 | master | bfa0926d9ee09c74b4d45eb0e34dcdc9c8bad763 | 较早的 DDTM 项目历史 | 保留，不作为当前工作分支 |
 | main | de2f61a7ab25da935dbf33b92e29b813fd042ae3 | 较早的项目分支 | 保留，不作为当前工作分支 |
 
-VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史，GitHub compare 返回 No common ancestor。原 PR #1 已关闭且未合并。因此本次没有执行 Git merge，而是在 VALOR-v1 基础上建立统一工作分支，并复制经过选择的目录和文件。
+VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史，GitHub compare 返回 No common ancestor。原 PR #1 已关闭且未合并。因此没有直接合并两条无共同历史的原始分支。本次在 VALOR-v1 基础上建立统一整合分支，复制经过选择的目录和文件，再通过 PR #2 将整合结果合并回 VALOR-v1。
 
 统一工作分支：work/unified-data-trading-20261202。
 

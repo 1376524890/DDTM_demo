@@ -5,7 +5,7 @@
 ## 当前统一工作基线
 
 - 当前工作分支：work/unified-data-trading-20261202
-- 基础代码：VALOR-v1，原始基线提交 9fc664739da9c56904fa1154e87fc869e45434de
+- 统一合并提交：cfa5449f3b52e2d4c1c423522f937cd33116cd63
 - 原 DDTM 链上原型：feature/system-integration-v1，原始分支保持不变
 - 统一设计入口：docs/UNIFIED_ARCHITECTURE.md
 - 数据交易模型：docs/DATA_TRANSACTION_MODEL.md
@@ -55,6 +55,21 @@
 5. 交易协议明确数据范围、权利配置、用途、期限、次数、地域、交付方式、再授权、衍生数据和终止处置。
 6. 数据价格、数据处理交付费用、区块链维护费用和审计费用分别核算。
 7. 原始数据和证明见证材料原则上保留在链下；链上记录交易状态、承诺、证明摘要、审计签名和结算凭证。
+
+## 同步统一工作分支
+
+~~~bash
+git fetch origin
+git switch VALOR-v1
+git pull --ff-only origin VALOR-v1
+~~~
+
+如果本地尚未建立 VALOR-v1 分支：
+
+~~~bash
+git fetch origin
+git switch --track origin/VALOR-v1
+~~~
 
 ## 开发与实验入口
 

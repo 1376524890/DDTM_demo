@@ -1,13 +1,13 @@
 # 统一仓库版本控制规范
 
-## 1. 当前工作分支
+## 1. 当前统一工作分支
 
-- 统一工作分支：work/unified-data-trading-20261202
-- 基础分支：VALOR-v1
-- 统一工作分支创建时的基础提交：9fc664739da9c56904fa1154e87fc869e45434de
-- 原始分支 VALOR-v1、feature/system-integration-v1、main 和 master 保留，不直接删除。
+- 当前唯一推荐工作分支：VALOR-v1
+- 统一整合提交：cfa5449f3b52e2d4c1c423522f937cd33116cd63
+- 整合来源分支：work/unified-data-trading-20261202，PR #2 已合并，分支保留用于追溯。
+- 原始分支 feature/system-integration-v1、main 和 master 保留，不直接删除。
 
-VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史。统一时采用文件级选择和复制，禁止强行合并不相关历史。
+VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史。统一时采用文件级选择和复制，随后通过 PR #2 合并到 VALOR-v1。原始分支和原始提交均保留。
 
 ## 2. 设计依据
 
@@ -22,9 +22,9 @@ VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史。统一时�
 
 ## 3. 工作分支策略
 
-- 统一工作分支承载当前整合和实验准备工作。
-- 后续较大的功能工作从统一工作分支建立短期功能分支。
-- 完成代码审查和测试后，通过 Pull Request 合并回统一工作分支。
+- 日常开发和实验直接基于 VALOR-v1。
+- 较大的功能工作从 VALOR-v1 建立短期功能分支。
+- 完成代码审查和测试后，通过 Pull Request 合并回 VALOR-v1。
 - 未通过对应测试的变更不得标记为完成。
 - 不得覆盖历史实验报告或修改已经冻结的实验输入。
 
@@ -60,4 +60,4 @@ chore(scope): 整理仓库和归档
 - 不提交真实私钥、服务凭证和本地环境文件。
 - 不得使用 MockVerifiers 或其他假验证器作为正式测试路径。
 - 本地研究环境的默认密码只能用于本地测试。
-- 不得把单节点 Hardhat 结果表述为真实联盟链性能。
+- 不得在仓库脚本、测试或实验中使用 /tmp；中间结果统一放在 .work/。

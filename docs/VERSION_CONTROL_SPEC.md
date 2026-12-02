@@ -1,49 +1,63 @@
-# VALOR 版本控制规范（VERSION_CONTROL_SPEC）
+# 统一仓库版本控制规范
 
-> 唯一 normative source：`VALOR_可实施原型系统_完整数学代码闭环与开发规范.md`。
-> 本文件定义分支策略、提交规范、阶段门禁与发布要求。
+## 1. 当前工作分支
 
-## 1. 分支策略
+- 统一工作分支：work/unified-data-trading-20261202
+- 基础分支：VALOR-v1
+- 统一工作分支创建时的基础提交：9fc664739da9c56904fa1154e87fc869e45434de
+- 原始分支 VALOR-v1、feature/system-integration-v1、main 和 master 保留，不直接删除。
 
-- 主开发分支：`VALOR-v1`（空孤儿分支初始化，按规范从零实现）。
-- 每个实现 Phase（规范 §70 Phase 0–8）在 `VALOR-v1` 上按顺序提交。
-- 禁止把其他分支的旧实现（DDTM 历史代码）合入本分支。
-- 规范文档本身作为唯一设计依据，随仓库版本冻结（D20 回写机制）。
+VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史。统一时采用文件级选择和复制，禁止强行合并不相关历史。
 
-## 2. 提交规范（Conventional Commits + 中文说明）
+## 2. 设计依据
 
-格式：`<type>(<scope>): <subject>`，`subject` 用中文，正文用中文。
+当前统一设计依据：
+- docs/UNIFIED_ARCHITECTURE.md
+- docs/DATA_TRANSACTION_MODEL.md
+- docs/ECONOMIC_MODEL.md
+- docs/INTEGRATION_STATUS.md
+- docs/EXPERIMENT_PLAN.md
 
-| type | 用途 |
-|---|---|
-| `feat` | 新增功能/模块 |
-| `fix` | 修复缺陷 |
-| `test` | 新增/修改测试 |
-| `docs` | 文档（ARCHIVE/VERSION/DESIGN/README） |
-| `build`/`chore` | 构建、依赖、目录归档 |
-| `refactor` | 重构，不改行为 |
+旧 VALOR 冻结规范保留为历史参考。修改总体设计时必须同步记录设计决策。
 
-示例：
-```
-feat(core): 新增 canonical JSON 与哈希链基础工具
-test(params): 空业务配置 fail-closed 单测
-docs: 建立目录归档与版本控制规范
-```
+## 3. 工作分支策略
 
-## 3. 阶段门禁（Phase Gate，对齐规范 §69 工程 Gate）
+- 统一工作分支承载当前整合和实验准备工作。
+- 后续较大的功能工作从统一工作分支建立短期功能分支。
+- 完成代码审查和测试后，通过 Pull Request 合并回统一工作分支。
+- 未通过对应测试的变更不得标记为完成。
+- 不得覆盖历史实验报告或修改已经冻结的实验输入。
 
-每个 Phase 只有对应 Gate 通过、且测试全绿后，才能合并进入下一 Phase：
+## 4. 提交规范
 
-- **Gate A（参数溯源）**：核心算法无业务默认值；RequiredParameter 全可解析；unit checker 通过；config hash 可复现。
-- Phase 0 验收：空业务配置不能运行 transaction；所有核心 dataclass 可序列化、canonicalize、hash。
+采用 Conventional Commits，标题使用中文说明：
 
-## 4. 提交粒度
+~~~text
+feat(scope): 新增功能
+fix(scope): 修复问题
+test(scope): 增加测试
+docs(scope): 更新设计或研究文档
+refactor(scope): 调整实现结构
+build(scope): 更新构建和依赖
+chore(scope): 整理仓库和归档
+~~~
 
-- 一个 Phase 拆分为多个逻辑 commit（core → params → asset → rights → configs → tests），每个 commit 可独立运行测试。
-- 目录/归档变更（docs、.gitignore、pyproject）作为独立 commit。
-- 禁止 `--no-verify` 绕过测试；提交前运行 `pytest`。
+## 5. 实验提交要求
 
-## 5. 发布 / 回写
+实验提交必须包含：
+- 实验配置和参数来源；
+- 数据集版本和哈希；
+- 随机种子；
+- 运行命令；
+- 测试和运行日志；
+- 结果文件和指标定义；
+- 已知限制。
 
-- 阶段完成时在 `docs/DESIGN_DECISIONS.md` 记录设计决策与规范对照（D 编号续接）。
-- 任何对规范实现方式的取舍，必须记录决策及其规范依据，禁止静默偏离。
+只完成代码编写但没有运行验证时，必须明确标注“未验证”。
+
+## 6. 安全要求
+
+- 不提交真实私钥、服务凭证和本地环境文件。
+- 不得使用 MockVerifiers 或其他假验证器作为正式测试路径。
+- 本地研究环境的默认密码只能用于本地测试。
+- 不得把单节点 Hardhat 结果表述为真实联盟链性能。

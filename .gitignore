@@ -54,3 +54,23 @@ seller_private/
 .codex/skills/.system/**
 !.codex/prompts/
 !.codex/prompts/**
+
+
+# ---- DDTM EVM / Go / Gateway ----
+node_modules/
+ddtm_evm/node_modules/
+ddtm_evm/artifacts/
+ddtm_evm/cache/
+ddtm_evm/deployments/*.json
+!ddtm_evm/deployments/.gitkeep
+ddtm_evm/contracts/generated/*.sol
+!ddtm_evm/contracts/generated/.gitkeep
+ddtm_zkp/bin/*
+!ddtm_zkp/bin/.gitkeep
+ddtm_zkp/artifacts/*
+!ddtm_zkp/artifacts/.gitkeep
+services/gateway/node_modules/
+.work/
+
+# Research datasets are downloaded explicitly and kept out of Git.
+data/raw/mnist/

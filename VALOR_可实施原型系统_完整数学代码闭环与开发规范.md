@@ -1,3 +1,5 @@
+> **历史规范提示（2026-12-02）**：本文件属于 VALOR 原始阶段的冻结实现规范，保留用于解释原有 Python 模块和历史实验。当前仓库总体架构已经调整为去中心化数据交易与分布式审计框架。新的统一设计依据为 docs/UNIFIED_ARCHITECTURE.md、docs/DATA_TRANSACTION_MODEL.md、docs/ECONOMIC_MODEL.md、docs/INTEGRATION_STATUS.md 和 docs/EXPERIMENT_PLAN.md。本文件与统一设计不一致时，以统一设计文档为准，并在 docs/DESIGN_DECISIONS.md 记录调整。
+
 # VALOR：权利感知、质量可验证与用途可审计的数据交易原型系统
 
 > **Value-Aware Liability and Optimal Risk Allocation for Data Transactions**  

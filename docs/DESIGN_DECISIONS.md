@@ -1,7 +1,8 @@
 # VALOR 设计决策记录（DESIGN_DECISIONS）
 
-> 唯一 normative source：`VALOR_可实施原型系统_完整数学代码闭环与开发规范.md`。
-> 记录实现过程中相对规范的取舍、澄清与对照。每个决策给出规范依据与影响。
+> 历史 D100–D130 记录 VALOR 原始 Python 子系统的实现决策，相关公式和代码依据仍用于解释该子系统。
+> 统一仓库的总体设计依据为 docs/UNIFIED_ARCHITECTURE.md、docs/DATA_TRANSACTION_MODEL.md、docs/ECONOMIC_MODEL.md、docs/INTEGRATION_STATUS.md 和 docs/EXPERIMENT_PLAN.md。
+> 新的跨模块设计决策从 D131 起记录。
 > 编号从 D100 起续接（历史 D1–D20 属旧规范，已随旧实现移除，不再沿用）。
 
 ## Phase 0 决策
@@ -139,3 +140,49 @@
 
 ### D130 实验统计规范（§66）
 - mean/median+CI、Wilson 比例区间、Holm 校正、paired t/Wilcoxon。
+
+
+## 统一架构决策（2026-12-02）
+
+### D131 采用去中心化交易与分布式审计相结合的总体架构
+- 买卖双方自主协商、签署交易协议并调用智能合约。
+- 平台以分布式审计节点网络的形式提供监管服务，不由单一平台运营者控制全部交易和审计结果。
+- 统一依据：docs/UNIFIED_ARCHITECTURE.md。
+
+### D132 区分交易参与者、账本节点、共识节点和审计节点
+- 所有交易参与者必须能够签名、验证交易状态并保存自己的交易凭证。
+- 普通买卖双方不强制运行完整节点。
+- 完整账本节点和共识节点由多个独立机构共同承担。
+- 具体角色和成本边界见 docs/UNIFIED_ARCHITECTURE.md。
+
+### D133 使用统一 DataTransactionAgreement 表达数据交易
+- 支持数据转让、数据许可、委托处理、融合开发、中介服务、数据产品和计算结果、数据共享与互换。
+- 权利条件覆盖主体、用途、范围、方式、期限、次数、地域、再授权、保存、删除和衍生权益。
+- 具体模型见 docs/DATA_TRANSACTION_MODEL.md。
+
+### D134 分离数据价格、数据服务费用和基础设施费用
+- 网络固定成本由成员共同分摊。
+- 单笔交易按照实际资源消耗核算边际成本。
+- 审计强度结合风险、VOI 和合规要求确定。
+- 具体经济规则见 docs/ECONOMIC_MODEL.md。
+
+### D135 明确 Groth16 证明的实际约束范围
+- π_Q、π_deliver、π_key 仅证明电路中明确表达的数学关系。
+- AES-GCM 和 RSA-OAEP 在链下执行，不能声称由当前电路完整证明。
+- Commit-and-Challenge 不等于完全零知识证明。
+- 当前电路限制见 docs/onchain/UNIFIED_STATUS.md。
+
+### D136 采用文件级整合，不强行合并无共同历史的分支
+- VALOR-v1 作为统一工作分支基础。
+- feature/system-integration-v1 的 EVM、V1 Go 电路和网关代码经过选择后复制。
+- 原始分支和提交保留，代码来源见 docs/INTEGRATION_STATUS.md。
+
+### D137 统一工作分支的链上测试只使用真实证明验证器
+- 不导入 MockVerifiers.sol 和依赖模拟验证器的 ddtm_test.js。
+- 使用生成的 Groth16 Solidity 验证器运行真实证明集成测试。
+- 真实证明测试仍需扩展负向见证、争议和多节点场景。
+
+### D138 实验结果必须区分历史记录和当前提交验证
+- 原分支报告中的测试数量和性能数字只作为历史证据。
+- 统一工作分支必须重新运行 Python、Go、Hardhat、Gateway 和端到端测试。
+- 实验流程和归档要求见 docs/EXPERIMENT_PLAN.md。

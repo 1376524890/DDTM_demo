@@ -1,4 +1,4 @@
-"""本地 MNIST 加载与训练器测试（经 7891 代理下载，data/raw/mnist/）。"""
+"""本地真实 MNIST 加载与训练器测试；数据由 scripts/download_mnist.py 下载并校验。"""
 
 from __future__ import annotations
 

@@ -409,7 +409,9 @@ class LocalIsolatedProvider:
         repo_root = Path(__file__).resolve().parent.parent.parent
         env = dict(os.environ)
         env["PYTHONPATH"] = str(repo_root)
-        with tempfile.TemporaryDirectory(prefix="valor-worker-") as td:
+        work_root = repo_root / ".work" / "valor-worker"
+        work_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="run-", dir=work_root) as td:
             data_path = os.path.join(td, "dataset.npz")
             np.savez_compressed(
                 data_path,

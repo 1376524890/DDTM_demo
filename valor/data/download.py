@@ -1,8 +1,8 @@
-"""真实公开 tabular 二分类数据集加载（规范 §1 主实验域 / DoD A）。
+"""真实公开数据集加载。
 
-本环境无通用外网（PyPI 可达但数据托管站点不可达），为可靠复现，默认从
-scikit-learn 内置的**真实公开数据集**加载（breast_cancer / digits），离线安全。
-同时支持从配置的本地缓存 / URL 下载 CSV（若环境允许）。
+breast_cancer 和 digits 使用 scikit-learn 内置数据。
+MNIST 从 data/raw/mnist/ 读取真实 IDX 文件；需要先运行
+scripts/download_mnist.py 下载并校验官方文件。加载函数不自动下载数据。
 
 所有数据集加载后统一为 (X DataFrame, y Series) 形式，供四角色划分使用。
 """

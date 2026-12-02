@@ -1,3 +1,5 @@
+> **统一仓库说明（2026-12-02）**：本文件描述 VALOR Python 模块的 Commit-and-Challenge 隐私抽样审计。该机制会向审计节点披露聚合摘要和被挑战的数据行，因此不属于完全零知识证明。统一仓库另有 ddtm_zkp/ 中的 Groth16 V1 电路，但它们只证明 docs/onchain/PROOF_INPUTS.md 和 docs/onchain/V1_SYSTEM_DESIGN.md 明确列出的约束。两类机制的职责和限制见 docs/UNIFIED_ARCHITECTURE.md 与 docs/INTEGRATION_STATUS.md。
+
 # 审计数据保密性与零知识审计（可行性评估 + 已实现方案）
 
 ## 一、当前状态（改造前）

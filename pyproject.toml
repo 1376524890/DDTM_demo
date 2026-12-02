@@ -49,4 +49,5 @@ valor = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--basetemp=.work/pytest"
 python_files = ["test_*.py"]

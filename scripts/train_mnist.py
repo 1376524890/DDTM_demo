@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""在本地 MNIST 上训练 MLP（经 7891 代理下载，data/raw/mnist/）。
+"""在本地 MNIST 上训练 MLP；先运行 scripts/download_mnist.py 准备并校验数据。
 
 用法：python scripts/train_mnist.py [--epochs N] [--max-samples M]
 """

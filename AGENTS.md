@@ -1,3 +1,34 @@
+# 统一仓库开发约定（2026-12-02 起生效）
+
+本仓库当前统一设计依据为：
+- docs/UNIFIED_ARCHITECTURE.md
+- docs/DATA_TRANSACTION_MODEL.md
+- docs/ECONOMIC_MODEL.md
+- docs/INTEGRATION_STATUS.md
+- docs/EXPERIMENT_PLAN.md
+
+原文件 VALOR_可实施原型系统_完整数学代码闭环与开发规范.md 是 VALOR 原始实现阶段的历史规范，保留用于追溯，不再单独决定整个仓库的总体架构。若新设计与旧规范存在冲突，以本组统一设计文档为准，并在 docs/DESIGN_DECISIONS.md 记录原因。
+
+目录职责：
+- valor/：链下经济机制、权利、质量、分布式审计和实验系统。
+- ddtm_evm/：链上交易状态、托管、证明验证和结算原型。
+- ddtm_zkp/：Go/gnark 证明电路和证明工具。
+- services/gateway/：链下数据加密、对象存储、交易接口和链上事件索引。
+- docs/onchain/：EVM 原型的接口、数据模型、状态机和已知限制。
+- scripts/onchain/：本地 EVM 端到端实验脚本。
+
+强制开发规则：
+1. 不得把当前单节点 Hardhat 原型描述为真实多机构联盟链。
+2. 不得把单一 arbitrator 描述为分布式审计委员会。
+3. 不得把 Commit-and-Challenge 抽样审计描述为完全零知识证明。
+4. 不得把证明电路未约束的业务事实写成证明结论。
+5. 测试必须使用真实实现和真实证明；禁止使用 MockVerifiers、假验证器或仅为通过测试而设置的替代实现。
+6. 实验结果必须记录提交号、配置、数据集、环境、随机种子和原始日志。历史测试记录不得冒充当前提交的测试结果。
+7. 不得在仓库脚本、测试或实验中使用 /tmp 作为中间结果目录。临时实验文件放在仓库根目录的 .work/ 下，并加入 .gitignore。
+8. 交易价格、数据服务费用、网络维护费用和审计费用必须分别核算。
+9. 数据权利、授权条件和衍生权益必须以 DataTransactionAgreement 为统一建模目标。
+10. 任何交易状态变化都必须能够追溯到有效签名、智能合约规则或已验证的审计证书。
+
 # Repository Guidelines
 
 VALOR is a Python prototype for rights-aware, quality-verifiable, usage-auditable data transactions. The frozen specification `VALOR_可实施原型系统_完整数学代码闭环与开发规范.md` is the normative design source; code and docs must stay aligned with it.

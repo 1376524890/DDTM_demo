@@ -1,7 +1,8 @@
 # VALOR 设计决策记录（DESIGN_DECISIONS）
 
-> 唯一 normative source：`VALOR_可实施原型系统_完整数学代码闭环与开发规范.md`。
-> 记录实现过程中相对规范的取舍、澄清与对照。每个决策给出规范依据与影响。
+> 历史 D100–D130 记录 VALOR 原始 Python 子系统的实现决策，相关公式和代码依据仍用于解释该子系统。
+> 统一仓库的总体设计依据为 docs/UNIFIED_ARCHITECTURE.md、docs/DATA_TRANSACTION_MODEL.md、docs/ECONOMIC_MODEL.md、docs/INTEGRATION_STATUS.md 和 docs/EXPERIMENT_PLAN.md。
+> 新的跨模块设计决策从 D131 起记录。
 > 编号从 D100 起续接（历史 D1–D20 属旧规范，已随旧实现移除，不再沿用）。
 
 ## Phase 0 决策

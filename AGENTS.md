@@ -31,7 +31,7 @@
 
 # Repository Guidelines
 
-VALOR is a Python prototype for rights-aware, quality-verifiable, usage-auditable data transactions. The frozen specification `VALOR_可实施原型系统_完整数学代码闭环与开发规范.md` is the normative design source; code and docs must stay aligned with it.
+DDTM is a unified data-trading and distributed-audit research repository. VALOR is the Python mechanism and experiment subsystem; DDTM EVM/Go is the on-chain transaction and proof subsystem. The current normative architecture is defined by docs/UNIFIED_ARCHITECTURE.md, docs/DATA_TRANSACTION_MODEL.md, docs/ECONOMIC_MODEL.md, docs/INTEGRATION_STATUS.md, and docs/EXPERIMENT_PLAN.md. The former VALOR frozen specification is retained as historical implementation guidance.
 
 ## Project Structure & Module Organization
 

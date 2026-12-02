@@ -9,6 +9,8 @@
 
 VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史。统一时采用文件级选择和复制，随后通过 PR #2 合并到 VALOR-v1。原始分支和原始提交均保留。
 
+仓库默认分支目前仍为 master。管理员需要在 GitHub Settings → General → Default branch 中将默认分支改为 VALOR-v1，之后新克隆仓库才会默认使用统一版本。在该设置完成前，开发者必须显式切换到 VALOR-v1。
+
 ## 2. 设计依据
 
 当前统一设计依据：

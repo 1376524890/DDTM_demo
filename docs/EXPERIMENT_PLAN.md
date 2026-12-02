@@ -14,6 +14,7 @@
 
 ~~~bash
 python -m pip install -e ".[dev,quality]"
+python scripts/download_mnist.py
 python -m pytest -q
 
 cd ddtm_zkp

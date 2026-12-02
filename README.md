@@ -62,6 +62,7 @@
 
 ~~~bash
 python -m pip install -e ".[dev,quality]"
+python scripts/download_mnist.py
 python -m pytest -q
 python -m valor transaction run --config configs/experiments/full_transaction.json
 python -m valor experiment run --config configs/experiments/sweep.json

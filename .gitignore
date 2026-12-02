@@ -71,3 +71,6 @@ ddtm_zkp/artifacts/*
 !ddtm_zkp/artifacts/.gitkeep
 services/gateway/node_modules/
 .work/
+
+# Research datasets are downloaded explicitly and kept out of Git.
+data/raw/mnist/

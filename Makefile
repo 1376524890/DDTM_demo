@@ -8,7 +8,10 @@ setup-zkp:
 		./bin/v1setup --artifacts artifacts/v1 --contracts ../ddtm_evm/contracts/generated && \
 		go build -o bin/v1prove ./cmd/v1prove
 
-test-python:
+prepare-mnist:
+	python scripts/download_mnist.py
+
+test-python: prepare-mnist
 	python -m pytest -q
 
 test-zkp:

@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: setup-zkp test-python test-zkp test-contracts test-gateway test-v1 test-all up down logs smoke dispute-smoke
+.PHONY: setup-zkp prepare-mnist test-python test-zkp test-contracts test-gateway test-v1 test-all up down logs smoke dispute-smoke
 
 setup-zkp:
 	cd ddtm_zkp && mkdir -p bin artifacts/v1 ../ddtm_evm/contracts/generated && \

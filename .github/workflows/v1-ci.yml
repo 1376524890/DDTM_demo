@@ -164,6 +164,8 @@ jobs:
           if-no-files-found: warn
 
   compose-definition:
+    env:
+      TMPDIR: ${{ github.workspace }}/.work/tmp
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

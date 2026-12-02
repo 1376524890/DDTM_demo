@@ -4,7 +4,8 @@
 
 ## 当前统一工作基线
 
-- 当前工作分支：work/unified-data-trading-20261202
+- 当前统一工作分支：VALOR-v1（PR #2 已合并）
+- 整合来源分支：work/unified-data-trading-20261202（保留用于追溯）
 - 统一合并提交：cfa5449f3b52e2d4c1c423522f937cd33116cd63
 - 原 DDTM 链上原型：feature/system-integration-v1，原始分支保持不变
 - 统一设计入口：docs/UNIFIED_ARCHITECTURE.md

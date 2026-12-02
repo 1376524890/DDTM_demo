@@ -4,14 +4,15 @@
 
 | 原分支 | 基线提交 | 原始定位 | 处理方式 |
 |---|---|---|---|
-| VALOR-v1 | 9fc664739da9c56904fa1154e87fc869e45434de | Python 权利、质量、审计、经济和实验系统 | 作为统一工作分支基础 |
-| feature/system-integration-v1 | 3ba83a611753155c0bd464469b55fecd5054fcdf | Solidity、Groth16、网关和本地 EVM 交易原型 | 经过选择后复制必要代码 |
+| VALOR-v1 | 9fc6647（整合前）；cfa5449（整合后） | Python 权利、质量、审计、经济和实验系统 | 当前统一工作分支，已合入 DDTM EVM/Go 原型 |
+| work/unified-data-trading-20261202 | eb1a87c01e85f0bef651a06833b3fcdd49367b3a | 文件级整合分支 | PR #2 已合并，分支保留用于追溯 |
+| feature/system-integration-v1 | 3ba83a611753155c0bd464469b55fecd5054fcdf | Solidity、Groth16、网关和本地 EVM 交易原型 | 经过选择后复制必要代码，原分支保持不变 |
 | master | bfa0926d9ee09c74b4d45eb0e34dcdc9c8bad763 | 较早的 DDTM 项目历史 | 保留，不作为当前工作分支 |
 | main | de2f61a7ab25da935dbf33b92e29b813fd042ae3 | 较早的项目分支 | 保留，不作为当前工作分支 |
 
 VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史，GitHub compare 返回 No common ancestor。原 PR #1 已关闭且未合并。因此没有直接合并两条无共同历史的原始分支。本次在 VALOR-v1 基础上建立统一整合分支，复制经过选择的目录和文件，再通过 PR #2 将整合结果合并回 VALOR-v1。
 
-统一工作分支：work/unified-data-trading-20261202。
+统一工作分支：VALOR-v1。整合来源分支 work/unified-data-trading-20261202 已通过 PR #2 合并，合并提交为 cfa5449f3b52e2d4c1c423522f937cd33116cd63。整合来源分支继续保留用于追溯。
 
 原始分支和原始提交均保留，后续可以逐项追溯来源。
 

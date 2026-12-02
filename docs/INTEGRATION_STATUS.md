@@ -108,3 +108,7 @@ VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史，GitHub comp
 本次整合使用 GitHub 文件和 Git 对象接口完成，没有在本次操作中运行 Python、Go、Node、Docker 或 Hardhat 测试。README 和历史报告中的测试数字仅作为原分支已有记录，不代表统一工作分支已通过测试。
 
 下一步必须按 docs/EXPERIMENT_PLAN.md 执行基线测试，并保存统一工作分支的实际日志和结果。
+
+
+### Gateway 测试选择
+统一分支只保留配置校验和真实加密功能测试。原分支中依赖替代请求/响应对象、模拟链和数据库、返回合成证明响应的测试没有导入。API 鉴权、事件索引和证明服务的完整验证由本地真实服务端到端脚本覆盖，后续需要补充不依赖替代对象的集成测试。

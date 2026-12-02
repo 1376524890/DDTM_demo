@@ -45,7 +45,7 @@ Content-Type: application/json
 }
 ```
 
-The response contains `chainListingId`, `tid`, the four commitments, MinIO object metadata and the listing transaction hash.
+The response contains `chainListingId`, `tid`, the four commitments, object-store metadata and the listing transaction hash.
 
 ## Lock buyer escrow
 
@@ -77,7 +77,7 @@ GET /v1/listings/{id}/artifacts/ciphertext
 GET /v1/listings/{id}/artifacts/key-envelope
 ```
 
-The gateway verifies the SHA-256 digest before returning each MinIO object. Short-lived presigned links are also available from:
+The gateway verifies the SHA-256 digest before returning each object-store object. Short-lived presigned links are also available from:
 
 ```http
 GET /v1/listings/{id}/downloads

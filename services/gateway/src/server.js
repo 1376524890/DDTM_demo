@@ -42,7 +42,7 @@ export async function createApplication(overrides = {}) {
         version: "ddtm-v1",
         chainId: chain.chainId.toString(),
         contract: chain.address,
-        storage: `minio://${storage.bucket}`,
+        storage: `s3://${storage.bucket}`,
       });
     } catch (error) {
       next(error);

@@ -2,7 +2,7 @@
 
 ## Ciphertext object
 
-The MinIO ciphertext object is a UTF-8 JSON envelope:
+The S3-compatible object-store ciphertext object is a UTF-8 JSON envelope:
 
 ```json
 {
@@ -22,4 +22,4 @@ The key-envelope object is raw RSA-OAEP ciphertext. OAEP and MGF1 use SHA-256. T
 
 ## Evidence
 
-Evidence objects are canonical UTF-8 JSON. Their SHA-256 digest and the Keccak hash of the MinIO URI are submitted to the contract.
+Evidence objects are canonical UTF-8 JSON. Their SHA-256 digest and the Keccak hash of the object-store URI are submitted to the contract.

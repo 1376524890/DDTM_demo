@@ -65,9 +65,9 @@ jobs:
         with:
           name: ddtm-v1-go-test-diagnostics
           path: |
-            $RUNNER_TEMP/ddtm-v1-go-test.log
-            $RUNNER_TEMP/ddtm-v1-go-modules/go.mod
-            $RUNNER_TEMP/ddtm-v1-go-modules/go.sum
+            ${{ runner.temp }}/ddtm-v1-go-test.log
+            ${{ runner.temp }}/ddtm-v1-go-modules/go.mod
+            ${{ runner.temp }}/ddtm-v1-go-modules/go.sum
           if-no-files-found: warn
 
       - name: Generate proving keys and Solidity verifiers
@@ -81,7 +81,7 @@ jobs:
         working-directory: ddtm_evm
         run: npm install --no-audit --no-fund
 
-      - name: Run mock and real-proof EVM tests
+      - name: Run real-proof EVM tests
         working-directory: ddtm_evm
         env:
           DDTM_V1_REAL_ZKP: "1"
@@ -96,7 +96,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ddtm-v1-evm-test-log
-          path: $RUNNER_TEMP/ddtm-v1-evm-test.log
+          path: ${{ runner.temp }}/ddtm-v1-evm-test.log
           if-no-files-found: warn
 
       - name: Upload circuit manifest and verifier contracts
@@ -142,7 +142,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ddtm-v1-gateway-test-log
-          path: $RUNNER_TEMP/ddtm-v1-gateway-test.log
+          path: ${{ runner.temp }}/ddtm-v1-gateway-test.log
           if-no-files-found: warn
 
   compose-definition:
@@ -211,10 +211,10 @@ jobs:
         with:
           name: ddtm-v1-integration-diagnostics
           path: |
-            $RUNNER_TEMP/ddtm-v1-smoke.log
-            $RUNNER_TEMP/ddtm-v1-dispute-smoke.log
-            $RUNNER_TEMP/ddtm-v1-compose-ps.log
-            $RUNNER_TEMP/ddtm-v1-compose.log
+            ${{ runner.temp }}/ddtm-v1-smoke.log
+            ${{ runner.temp }}/ddtm-v1-dispute-smoke.log
+            ${{ runner.temp }}/ddtm-v1-compose-ps.log
+            ${{ runner.temp }}/ddtm-v1-compose.log
           if-no-files-found: warn
 
       - name: Stop stack

@@ -2,7 +2,7 @@
 
 ## Scope
 
-DDTM V1 is an EVM reference implementation intended to demonstrate that the protocol described in the paper can execute as a closed, auditable workflow. It is not presented as a production data exchange. V1 uses Hardhat, Solidity, gnark Groth16 on BN254, PostgreSQL and MinIO.
+DDTM V1 is an EVM reference implementation intended to demonstrate that the protocol described in the paper can execute as a closed, auditable workflow. It is not presented as a production data exchange. V1 uses Hardhat, Solidity, gnark Groth16 on BN254, PostgreSQL and Silo (S3-compatible object storage).
 
 ## Components
 
@@ -10,19 +10,19 @@ DDTM V1 is an EVM reference implementation intended to demonstrate that the prot
 - **Generated verifier contracts** verify `pi_Q`, `pi_deliver` and `pi_key` directly on the EVM.
 - **Go prover service** owns circuit artifacts and exposes an HMAC-authenticated proof API.
 - **Gateway/orchestrator** encrypts data, stores ciphertext, coordinates proof phases and submits transactions.
-- **MinIO** stores AES-256-GCM ciphertexts, RSA-OAEP key envelopes and evidence objects.
+- **Silo (S3-compatible object storage)** stores AES-256-GCM ciphertexts, RSA-OAEP key envelopes and evidence objects.
 - **PostgreSQL** stores encrypted private witness material, request idempotency records and a reorg-aware event index.
 
 ## End-to-end sequence
 
 1. The seller submits four fixed-format records and a payload to the gateway.
 2. The gateway creates independent commitment randomness, a data key and per-block circuit randomness.
-3. The payload is encrypted with AES-256-GCM and uploaded to MinIO. SHA-256 of the exact stored envelope is recorded on-chain.
+3. The payload is encrypted with AES-256-GCM and uploaded to Silo (S3-compatible object storage). SHA-256 of the exact stored envelope is recorded on-chain.
 4. The prover derives `cD`, `cQ`, `cK` and the circuit delivery root. The seller calls `list` and locks a 10 percent bond.
 5. The buyer locks payment and registers a buyer-key field derived from its RSA public key.
 6. `pi_Q` computes the completeness count from the committed records, checks field ranges and freshness, and binds the proof to the transaction context.
-7. `pi_deliver` proves the committed data/key relationship and the circuit-friendly encrypted Merkle root. Its public binding includes the MinIO object digest and transaction context.
-8. The gateway creates an RSA-OAEP envelope containing the actual AES key and stores it in MinIO. `pi_key` proves the key commitment and buyer/context binding; its public binding includes the exact envelope digest.
+7. `pi_deliver` proves the committed data/key relationship and the circuit-friendly encrypted Merkle root. Its public binding includes the Silo (S3-compatible object storage) object digest and transaction context.
+8. The gateway creates an RSA-OAEP envelope containing the actual AES key and stores it in Silo (S3-compatible object storage). `pi_key` proves the key commitment and buyer/context binding; its public binding includes the exact envelope digest.
 9. The buyer downloads both objects, opens the RSA envelope, decrypts the AES-GCM ciphertext and either confirms or opens a dispute.
 10. Confirmation releases escrow to the seller. A dispute freezes settlement and binds evidence objects to an arbitrator decision.
 
@@ -31,7 +31,7 @@ DDTM V1 is an EVM reference implementation intended to demonstrate that the prot
 V1 does not put AES-256-GCM or RSA-OAEP inside the arithmetic circuit. Doing so would substantially increase constraints without improving the main protocol experiment. The system therefore separates:
 
 - a circuit-friendly MiMC root proving the committed data/key relation;
-- a SHA-256 digest proving which exact MinIO object the seller signed and delivered;
+- a SHA-256 digest proving which exact Silo (S3-compatible object storage) object the seller signed and delivered;
 - buyer-side AES-GCM authentication and commitment rechecking;
 - dispute and bond paths for an invalid real-world ciphertext or key envelope.
 
@@ -81,4 +81,4 @@ For a production consortium deployment these controls should be replaced or supp
 - `make setup-zkp` compiles circuits, runs Groth16 setup and exports Solidity verifiers.
 - `make test-v1` executes Go circuit tests, real-proof Hardhat integration tests, and gateway configuration/cryptographic tests. The local smoke scripts exercise the real gateway, prover, storage and Hardhat services.
 - `docker compose up --build -d` starts the complete stack.
-- `make smoke` performs listing, escrow, all three proofs, MinIO retrieval, RSA/AES decryption and final confirmation.
+- `make smoke` performs listing, escrow, all three proofs, Silo (S3-compatible object storage) retrieval, RSA/AES decryption and final confirmation.

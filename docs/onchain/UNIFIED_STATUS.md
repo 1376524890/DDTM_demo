@@ -11,7 +11,7 @@
 - Solidity 合约保存挂牌承诺、交易上下文、托管资金、时间窗口、证明状态和结算状态。
 - Go/gnark 实现 π_Q、π_deliver 和 π_key 的 Groth16 电路。
 - Gateway 使用 AES-256-GCM 加密数据对象，使用 RSA-OAEP 封装对称密钥。
-- MinIO 保存加密数据和密钥信封。
+- Silo (S3-compatible object storage) 保存加密数据和密钥信封。
 - PostgreSQL 保存请求幂等记录、加密的私有材料和链上事件索引。
 - Hardhat 提供本地 EVM 参考环境。
 

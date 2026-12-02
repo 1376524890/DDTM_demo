@@ -34,7 +34,7 @@ VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史，GitHub comp
 
 - ddtm_evm：Solidity 交易合约、Hardhat 配置、部署脚本和真实证明测试；
 - ddtm_zkp：Go 依赖、V1 电路、V1 setup/prove/prover 命令；
-- services/gateway：交易 API、加密交付、数据库、MinIO 和事件索引；
+- services/gateway：交易 API、加密交付、数据库、Silo（S3 兼容对象存储） 和事件索引；
 - docker-compose.yml、Makefile、.env.example；
 - scripts/onchain：本地交易和争议流程脚本；
 - docs/onchain：原型系统设计、数据模型、证明输入、状态机、接口和限制说明；
@@ -67,7 +67,7 @@ VALOR-v1 与 feature/system-integration-v1 没有共同 Git 历史，GitHub comp
 | Groth16 质量证明 | ddtm_zkp/v1/circuits/ | 已有固定格式电路 |
 | Groth16 交付证明 | ddtm_zkp/v1/circuits/ | 已有固定格式电路 |
 | Groth16 密钥证明 | ddtm_zkp/v1/circuits/ | 已有固定格式电路 |
-| 加密数据交付 | services/gateway/ | 已有 AES-GCM、RSA-OAEP 和 MinIO 路径 |
+| 加密数据交付 | services/gateway/ | 已有 AES-GCM、RSA-OAEP 和 Silo（S3 兼容对象存储） 路径 |
 | VALOR 与 EVM 端到端连接 | 尚无统一适配器 | 未实现 |
 | 多交易类型智能合约 | 尚无统一协议对象 | 未实现 |
 | 分布式审计委员会链上确认 | 尚未接入 EVM 合约 | 未实现 |

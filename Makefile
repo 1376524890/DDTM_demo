@@ -1,20 +1,24 @@
 SHELL := /bin/bash
+export TMPDIR := $(CURDIR)/.work/tmp
 
-.PHONY: setup-zkp prepare-mnist test-python test-zkp test-contracts test-gateway test-v1 test-all up down logs smoke dispute-smoke
+.PHONY: prepare-workdir setup-zkp prepare-mnist test-python test-zkp test-contracts test-gateway test-v1 test-all up down logs smoke dispute-smoke
 
-setup-zkp:
+prepare-workdir:
+	mkdir -p "$(TMPDIR)" .work/pytest .work/valor-worker .work/onchain-smoke
+
+setup-zkp: prepare-workdir
 	cd ddtm_zkp && mkdir -p bin artifacts/v1 ../ddtm_evm/contracts/generated && \
 		go build -o bin/v1setup ./cmd/v1setup && \
 		./bin/v1setup --artifacts artifacts/v1 --contracts ../ddtm_evm/contracts/generated && \
 		go build -o bin/v1prove ./cmd/v1prove
 
-prepare-mnist:
+prepare-mnist: prepare-workdir
 	python scripts/download_mnist.py
 
 test-python: prepare-mnist
 	python -m pytest -q
 
-test-zkp:
+test-zkp: prepare-workdir
 	cd ddtm_zkp && go test ./v1/... ./cmd/v1setup ./cmd/v1prove ./cmd/v1prover
 
 test-contracts: setup-zkp
@@ -22,7 +26,7 @@ test-contracts: setup-zkp
 		DDTM_V1_REAL_ZKP=1 DDTM_V1_PROVER_BIN=../ddtm_zkp/bin/v1prove \
 		DDTM_V1_ZKP_ARTIFACTS=../ddtm_zkp/artifacts/v1 npx hardhat test test/real_zkp_test.js
 
-test-gateway:
+test-gateway: prepare-workdir
 	cd services/gateway && npm install --no-audit --no-fund && npm test
 
 test-v1: test-zkp test-contracts test-gateway

@@ -14,11 +14,16 @@ permissions:
 
 jobs:
   valor-python:
+    env:
+      TMPDIR: ${{ github.workspace }}/.work/tmp
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Prepare workspace temporary directory
+        run: mkdir -p "$TMPDIR" .work/pytest .work/valor-worker .work/onchain-smoke
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -36,11 +41,16 @@ jobs:
         run: python -m pytest -q
 
   zkp-and-contracts:
+    env:
+      TMPDIR: ${{ github.workspace }}/.work/tmp
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Prepare workspace temporary directory
+        run: mkdir -p "$TMPDIR" .work/pytest .work/valor-worker .work/onchain-smoke
 
       - name: Set up Go
         uses: actions/setup-go@v5
@@ -113,11 +123,16 @@ jobs:
           if-no-files-found: error
 
   gateway:
+    env:
+      TMPDIR: ${{ github.workspace }}/.work/tmp
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Prepare workspace temporary directory
+        run: mkdir -p "$TMPDIR" .work/pytest .work/valor-worker .work/onchain-smoke
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -155,6 +170,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Prepare workspace temporary directory
+        run: mkdir -p "$TMPDIR" .work/pytest .work/valor-worker .work/onchain-smoke
+
       - name: Validate Docker Compose definition
         run: |
           cp .env.example .env
@@ -172,11 +190,16 @@ jobs:
           test -f docker-compose.yml
 
   integrated-smoke:
+    env:
+      TMPDIR: ${{ github.workspace }}/.work/tmp
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Prepare workspace temporary directory
+        run: mkdir -p "$TMPDIR" .work/pytest .work/valor-worker .work/onchain-smoke
 
       - name: Configure local research stack
         run: cp .env.example .env
